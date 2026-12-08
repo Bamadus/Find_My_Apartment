@@ -217,7 +217,7 @@ Widget animateWidget({
                        Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
-                        builder: (context) => const Book_Inspect(),
+                        builder: (context) => Book_Inspect(prop_id: widget.prop_id,),
                       ),
                     );
                     },

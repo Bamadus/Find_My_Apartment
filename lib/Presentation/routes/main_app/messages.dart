@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:unicons/unicons.dart';
 
 class Messages extends StatefulWidget {
-  final String propertyId;
-  final DateTime inspectionDate;
+  final String? propertyId;
+  final DateTime? inspectionDate;
+  final VoidCallback? onBack;
 
   const Messages({
     super.key,
-    required this.propertyId,
-    required this.inspectionDate,
+    this.propertyId,
+    this.inspectionDate,
+    this.onBack,
   });
 
   @override
@@ -55,6 +58,12 @@ class _MessagesState extends State<Messages> {
     return Scaffold(
       backgroundColor: const Color(0xffF8F7F4),
       appBar: AppBar(
+        leading: IconButton(
+        onPressed: widget.onBack ??
+        () => Navigator.maybePop(context),
+        icon: const Icon(
+      UniconsLine.arrow_circle_left, size: 30,),
+      ),
         title: const Text('AI Property Agent'),
         backgroundColor: const Color(0xffF8F7F4),
       ),
@@ -64,9 +73,9 @@ class _MessagesState extends State<Messages> {
             padding: const EdgeInsets.all(16),
             child: Text(
               'Inspection date: '
-              '${widget.inspectionDate.day}/'
-              '${widget.inspectionDate.month}/'
-              '${widget.inspectionDate.year}',
+              '${widget.inspectionDate?.day}/'
+              '${widget.inspectionDate?.month}/'
+              '${widget.inspectionDate?.year}',
             ),
           ),
 

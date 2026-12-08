@@ -2,7 +2,8 @@ import 'package:find_my_apartment/Presentation/routes/main_app/messages.dart';
 import 'package:flutter/material.dart';
 
 class Book_Inspect extends StatefulWidget {
-  const Book_Inspect({super.key});
+  final String prop_id;
+  const Book_Inspect({super.key, required this.prop_id});
 
   @override
   State<Book_Inspect> createState() =>
@@ -84,8 +85,9 @@ class _Book_InspectState
                   : () {
                       Navigator.pushReplacement(context,
                        MaterialPageRoute(builder: 
-                       (context) => const Messages(
-                        inspectionDate: selectedDate, propertyId: '',
+                       (context) => 
+                       Messages(
+                        inspectionDate: selectedDate!, propertyId: widget.prop_id,
                         ) )
                        );
                     },

@@ -15,12 +15,18 @@ class Landing_Screen extends StatefulWidget {
 class _Landing_ScreenState extends State<Landing_Screen> {
 
   int myIndex = 0;
-  final List<Widget> _pages = [
-    Home(),
-    Explore(),
-    Favorites(),
-    Messages()
-  ];
+  List<Widget> get _pages => [
+  Home(),
+  Explore(),
+  Favorites(),
+  Messages(
+    onBack: () {
+      setState(() {
+        myIndex = 0;
+      });
+    },
+  ),
+];
 
   
 @override
@@ -39,6 +45,7 @@ Widget build(BuildContext context) {
         ),
 
         // Floating bottom navigation bar
+        if (myIndex != 3)
         Positioned(
           left: 20,
           right: 20,
