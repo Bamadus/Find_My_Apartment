@@ -42,11 +42,24 @@ class _OnboardingState extends State<Onboarding> {
               duration: Duration(milliseconds: 300),
               curve: Curves.easeInOut,
             ),
-            onSkip: () => _pageController.animateToPage(
-              2,
-              duration: Duration(milliseconds: 300),
-              curve: Curves.easeInOut,
-            ),
+            onSkip: () => Navigator.push(
+              context,
+              PageRouteBuilder(
+                pageBuilder: (context, animation, secondaryAnimation) => Login(),
+                transitionsBuilder: (context, animation, secondaryAnimation, child) {
+  return FadeTransition(
+    opacity: animation,
+    child: ScaleTransition(
+      scale: Tween(begin: 0.92, end: 1.0).animate(
+        CurvedAnimation(parent: animation, curve: Curves.easeOut),
+      ),
+      child: child,
+    ),
+  );
+},
+                transitionDuration: Duration(milliseconds: 300),
+              ),
+            )
           ),
 
           login_onboarding(

@@ -1,9 +1,16 @@
-import 'package:find_my_apartment/Presentation/routes/main_app/messages.dart';
+import 'package:find_my_apartment/Presentation/routes/main_app/message/messages.dart';
 import 'package:flutter/material.dart';
 
 class Book_Inspect extends StatefulWidget {
   final String prop_id;
-  const Book_Inspect({super.key, required this.prop_id});
+  final String prop_title;
+  final String image;
+  const Book_Inspect({
+    super.key, 
+    required this.prop_id,
+    required this.image,
+    required this.prop_title
+    });
 
   @override
   State<Book_Inspect> createState() =>
@@ -87,7 +94,10 @@ class _Book_InspectState
                        MaterialPageRoute(builder: 
                        (context) => 
                        Messages(
-                        inspectionDate: selectedDate!, propertyId: widget.prop_id,
+                        inspectionDate: selectedDate, 
+                        propertyId: widget.prop_id, 
+                        propertyTitle: widget.prop_title, 
+                        propertyImage: widget.image,
                         ) )
                        );
                     },

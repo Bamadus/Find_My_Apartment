@@ -217,7 +217,11 @@ Widget animateWidget({
                        Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
-                        builder: (context) => Book_Inspect(prop_id: widget.prop_id,),
+                        builder: (context) => Book_Inspect(
+                          prop_id: widget.prop_id,
+                          image: widget.image_path,
+                          prop_title: widget.title,
+                          ),
                       ),
                     );
                     },

@@ -1,7 +1,8 @@
 import 'package:find_my_apartment/Presentation/routes/main_app/explore.dart';
 import 'package:find_my_apartment/Presentation/routes/main_app/favorite.dart';
 import 'package:find_my_apartment/Presentation/routes/main_app/home.dart';
-import 'package:find_my_apartment/Presentation/routes/main_app/messages.dart';
+import 'package:find_my_apartment/Presentation/routes/main_app/message/messageInbox.dart';
+import 'package:find_my_apartment/Presentation/routes/main_app/message/messages.dart';
 import 'package:flutter/material.dart';
 import 'package:unicons/unicons.dart';
 
@@ -15,17 +16,12 @@ class Landing_Screen extends StatefulWidget {
 class _Landing_ScreenState extends State<Landing_Screen> {
 
   int myIndex = 0;
-  List<Widget> get _pages => [
+
+late final List<Widget> _pages = [
   Home(),
   Explore(),
   Favorites(),
-  Messages(
-    onBack: () {
-      setState(() {
-        myIndex = 0;
-      });
-    },
-  ),
+  MessageInbox(),
 ];
 
   
@@ -43,9 +39,6 @@ Widget build(BuildContext context) {
             children: _pages,
           ),
         ),
-
-        // Floating bottom navigation bar
-        if (myIndex != 3)
         Positioned(
           left: 20,
           right: 20,

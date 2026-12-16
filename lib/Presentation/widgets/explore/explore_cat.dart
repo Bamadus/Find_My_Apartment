@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:find_my_apartment/Data/pictures.dart';
+import 'package:find_my_apartment/Presentation/routes/main_app/book.dart';
 import 'package:find_my_apartment/Presentation/routes/main_app/property_detail.dart';
 import 'package:find_my_apartment/Presentation/states/like_provider.dart';
 import 'package:find_my_apartment/Presentation/widgets/bottons/like_botton_model.dart';
@@ -177,7 +178,16 @@ Widget build(BuildContext context) {
                 ),
               child: InkWell(
                 onTap: () {
-                  // Book Logic!!?
+                  Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                        builder: (context) => Book_Inspect(
+                          prop_id: pic.id,
+                          image: pic.path,
+                          prop_title: pic.title,
+                          ),
+                      ),
+                    );
                 },
                 child: Container(
                         // margin: EdgeInsets.only(left: 120, right: 20),
