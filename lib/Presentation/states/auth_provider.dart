@@ -1,3 +1,4 @@
+import 'package:find_my_apartment/Presentation/routes/main_app/message/conversation_store.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -121,10 +122,17 @@ class AuthProvider with ChangeNotifier {
 
   // 4. Logout
   Future<void> logout() async {
-    await _auth.signOut();
-    _status = AuthStatus.unauthenticated;
-    notifyListeners();
-  }
+  await _auth.signOut();
+
+  // Clear the current user's conversations.
+  ConversationStore.instance.clear();
+
+  // Update authentication status.
+  _status = AuthStatus.unauthenticated;
+
+  // Notify listening widgets.
+  notifyListeners();
+}
 
   // Future<bool> resetPassword() async{
   //   // await _auth.confirmPasswordReset(code: code, newPassword: newPassword)

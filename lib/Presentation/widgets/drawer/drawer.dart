@@ -1,7 +1,9 @@
 import 'dart:ui';
+import 'package:find_my_apartment/Presentation/routes/main_app/message/conversation_store.dart';
 import 'package:find_my_apartment/Presentation/widgets/drawer/curvedDrawerHead.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:provider/provider.dart';
 
 class CustomDrawer extends StatelessWidget {
   const CustomDrawer({super.key});
@@ -125,31 +127,11 @@ class CustomDrawer extends StatelessWidget {
                 ListTile(
                   leading: Icon(Icons.logout_sharp, color: Color(0xffcb1b16),),
                   title: const Text('Sign Out',style: TextStyle(color: Color(0xffcb1b16))),
-                  onTap: (){
-                    ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: 
-                Text(
-                  "Sign Out Feature Loading...",
-                  style: TextStyle(
-                                    fontFamily: 'SourceSansPro',
-                                    fontSize:18,
-                                    color: Color(0xffedf2fb),     
-                        )),
-                          backgroundColor: Color(0xffb80c09),
-                          duration: Duration(milliseconds: 650),
-                          behavior: SnackBarBehavior.floating,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          padding: EdgeInsets.all(15),
-                          margin: const EdgeInsets.only(left: 15,
-                          right: 15, 
-                          bottom: 100
-                          ),
-                  ),
-                );
-                  },
+                  onTap: () async {
+                      var auth = context.read<AuthProvider>();
+
+                      await auth.logout();
+                    },
                   ),
                 Container(
                   margin: EdgeInsets.only(left: 120, right: 20),
