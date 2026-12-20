@@ -122,16 +122,28 @@ class AuthProvider with ChangeNotifier {
 
   // 4. Logout
   Future<void> logout() async {
-  await _auth.signOut();
+  debugPrint('Logout started');
 
-  // Clear the current user's conversations.
-  ConversationStore.instance.clear();
+  try {
+    await _auth.signOut();
 
-  // Update authentication status.
-  _status = AuthStatus.unauthenticated;
+    debugPrint(
+      'Firebase signed out: ${_auth.currentUser == null}',
+    );
 
-  // Notify listening widgets.
-  notifyListeners();
+    ConversationStore.instance.clear();
+
+    _user = null;
+    _errorMessage = null;
+    _status = AuthStatus.unauthenticated;
+
+    notifyListeners();
+
+    debugPrint('Authentication status: $_status');
+  } catch (e) {
+    debugPrint('Logout failed: $e');
+    rethrow;
+  }
 }
 
   // Future<bool> resetPassword() async{

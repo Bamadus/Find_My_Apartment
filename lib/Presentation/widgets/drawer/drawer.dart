@@ -1,9 +1,11 @@
 import 'dart:ui';
-import 'package:find_my_apartment/Presentation/routes/main_app/message/conversation_store.dart';
+import 'package:find_my_apartment/Presentation/routes/user_auth/login.dart';
+import 'package:find_my_apartment/Presentation/states/auth_provider.dart' as app_auth;
 import 'package:find_my_apartment/Presentation/widgets/drawer/curvedDrawerHead.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:provider/provider.dart';
+
 
 class CustomDrawer extends StatelessWidget {
   const CustomDrawer({super.key});
@@ -12,6 +14,24 @@ class CustomDrawer extends StatelessWidget {
   Widget build(BuildContext context) {
     // Get currently logged-in user
     final User? user = FirebaseAuth.instance.currentUser;
+
+    Future<void> Sign_out()async {
+      final auth = context.read<app_auth.AuthProvider>();
+    final navigator = Navigator.of(context, rootNavigator: true);
+
+    // Sign out the user.
+    await auth.logout();
+
+    if (!navigator.mounted) return;
+
+    // Navigate to login and remove all previous routes.
+     navigator.pushAndRemoveUntil(
+    MaterialPageRoute(
+      builder: (context) => const Login(),
+    ),
+    (route) => false,
+  );
+      };
 
     // Get username and email
     final String username = user?.displayName ?? 'USER';
@@ -127,11 +147,7 @@ class CustomDrawer extends StatelessWidget {
                 ListTile(
                   leading: Icon(Icons.logout_sharp, color: Color(0xffcb1b16),),
                   title: const Text('Sign Out',style: TextStyle(color: Color(0xffcb1b16))),
-                  onTap: () async {
-                      var auth = context.read<AuthProvider>();
-
-                      await auth.logout();
-                    },
+                  onTap: () => Sign_out()
                   ),
                 Container(
                   margin: EdgeInsets.only(left: 120, right: 20),
