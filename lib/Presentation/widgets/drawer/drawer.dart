@@ -116,6 +116,29 @@ class CustomDrawer extends StatelessWidget {
                   ),
                   onTap: () {
                     Navigator.pop(context);
+                    ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: 
+                Text(
+                  "Check My Git =>Bamadus .",
+                  style: TextStyle(
+                                    fontFamily: 'SourceSansPro',
+                                    fontSize:18,
+                                    color: Color(0xffedf2fb),     
+                        )),
+                          backgroundColor: Color(0xffba324f),
+                          duration: Duration(seconds: 3),
+                          behavior: SnackBarBehavior.floating,
+                          shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          ),
+                          padding: EdgeInsets.all(15),
+                          margin: const EdgeInsets.only(left: 15,
+                          right: 15, 
+                          bottom: 150
+                          ),
+                  ),
+                );
                   },
                 ),
 
@@ -126,6 +149,29 @@ class CustomDrawer extends StatelessWidget {
                   )),
                   onTap: () {
                     Navigator.pop(context);
+                    ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: 
+                Text(
+                  "Activity Feature not yet Integrated",
+                  style: TextStyle(
+                                    fontFamily: 'SourceSansPro',
+                                    fontSize:18,
+                                    color: Color(0xffedf2fb),     
+                        )),
+                          backgroundColor: Color(0xffba324f),
+                          duration: Duration(seconds: 3),
+                          behavior: SnackBarBehavior.floating,
+                          shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          ),
+                          padding: EdgeInsets.all(15),
+                          margin: const EdgeInsets.only(left: 15,
+                          right: 15, 
+                          bottom: 150
+                          ),
+                  ),
+                );
                   },
                 ),
 
@@ -134,6 +180,29 @@ class CustomDrawer extends StatelessWidget {
                   title: const Text('Payments'),
                   onTap: () {
                     Navigator.pop(context);
+                    ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: 
+                Text(
+                  "Data integrated across the app was locally integrated to optimise building\n Payment Feature not yet Integrated",
+                  style: TextStyle(
+                                    fontFamily: 'SourceSansPro',
+                                    fontSize:18,
+                                    color: Color(0xffedf2fb),     
+                        )),
+                          backgroundColor: Color(0xffba324f),
+                          duration: Duration(seconds: 3),
+                          behavior: SnackBarBehavior.floating,
+                          shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          ),
+                          padding: EdgeInsets.all(15),
+                          margin: const EdgeInsets.only(left: 15,
+                          right: 15, 
+                          bottom: 150
+                          ),
+                  ),
+                );
                   },
                 ),
                 ListTile(
