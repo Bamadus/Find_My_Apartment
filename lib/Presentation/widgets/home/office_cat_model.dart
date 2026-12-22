@@ -1,4 +1,4 @@
-import 'package:find_my_apartment/Presentation/routes/main_app/property_detail.dart';
+import 'package:find_my_apartment/Presentation/routes/views/property_detail.dart';
 import 'package:find_my_apartment/Presentation/states/like_provider.dart';
 import 'package:find_my_apartment/Presentation/widgets/bottons/like_botton_model.dart';
 import "package:flutter/material.dart";
@@ -17,7 +17,7 @@ class _Off_Cat_ModelState extends State<Off_Cat_Model> {
   double screenHeight(BuildContext context) => MediaQuery.of(context).size.height;
   double screenWidth(BuildContext context) => MediaQuery.of(context).size.width;
   bool isSelected = false;
-  final content = demo_pic_list.where(
+  final content = demoPicList.where(
   (pic) => pic.title.toLowerCase() == 'office',
 ).toList();
 

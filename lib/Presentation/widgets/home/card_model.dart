@@ -1,5 +1,5 @@
 import 'package:find_my_apartment/Data/pictures.dart';
-import 'package:find_my_apartment/Presentation/routes/main_app/property_detail.dart';
+import 'package:find_my_apartment/Presentation/routes/views/property_detail.dart';
 import 'package:find_my_apartment/Presentation/states/like_provider.dart';
 import 'package:find_my_apartment/Presentation/widgets/bottons/like_botton.dart';
 import 'package:find_my_apartment/Presentation/widgets/bottons/like_botton_model.dart';
@@ -23,9 +23,9 @@ class _Property_cardState extends State<Property_card> {
       height: 100,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        itemCount: demo_pic_list.length,
+        itemCount: demoPicList.length,
         itemBuilder: (context, index) {
-          final pic = demo_pic_list.reversed.toList()[index];
+          final pic = demoPicList.reversed.toList()[index];
                 return Container(
                   margin: EdgeInsets.only(right: 20),
             // width: screenWidth(context)* .6,

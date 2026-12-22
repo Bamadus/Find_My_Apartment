@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:find_my_apartment/Presentation/routes/main_app/search.dart';
+import 'package:find_my_apartment/Presentation/routes/views/search.dart';
 import 'package:find_my_apartment/Presentation/widgets/drawer/drawer.dart';
 import 'package:find_my_apartment/Presentation/widgets/home/card_model.dart';
 import 'package:find_my_apartment/Presentation/widgets/home/category.dart';

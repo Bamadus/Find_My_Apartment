@@ -120,7 +120,7 @@ class CustomDrawer extends StatelessWidget {
               SnackBar(
                 content: 
                 Text(
-                  "Check My Git =>Bamadus .",
+                  "Check My Git => Nathaniel Bamiloye .",
                   style: TextStyle(
                                     fontFamily: 'SourceSansPro',
                                     fontSize:18,
@@ -221,7 +221,9 @@ class CustomDrawer extends StatelessWidget {
                 Container(
                   margin: EdgeInsets.only(left: 120, right: 20),
                   child: ElevatedButton(
-                        onPressed: (){},
+                        onPressed: (){
+                          //Rate Us...
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Color(0xffeaebed),
                           foregroundColor: Colors.black87,

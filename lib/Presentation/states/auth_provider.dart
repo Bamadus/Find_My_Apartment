@@ -1,4 +1,4 @@
-import 'package:find_my_apartment/Presentation/routes/main_app/message/conversation_store.dart';
+import 'package:find_my_apartment/Presentation/routes/views/message/conversation_store.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';

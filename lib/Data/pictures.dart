@@ -1,6 +1,6 @@
 import 'package:find_my_apartment/Domain/model/picture_model.dart';
 
-final demo_pic_list = [
+final demoPicList = [
   Picture(
     id: '1',
     path: 'assets/Images/apart4.jpg',

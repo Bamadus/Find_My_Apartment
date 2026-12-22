@@ -33,7 +33,7 @@ Future<void> main() async {
 
         ChangeNotifierProvider(
           create: (_) => LikeProvider()
-            ..initializePictures(demo_pic_list),
+            ..initializePictures(demoPicList),
         ),
 
         ChangeNotifierProvider(

@@ -1,6 +1,6 @@
 import 'package:find_my_apartment/Data/pictures.dart';
 import 'package:find_my_apartment/Domain/model/picture_model.dart';
-import 'package:find_my_apartment/Presentation/routes/main_app/property_detail.dart';
+import 'package:find_my_apartment/Presentation/routes/views/property_detail.dart';
 import 'package:flutter/material.dart';
 
 class SearchScreen extends StatefulWidget {
@@ -19,7 +19,7 @@ void searchQuery(String query) {
   setState(() {
     searchText = query;
 
-    filteredProperties = demo_pic_list.where((property) {
+    filteredProperties = demoPicList.where((property) {
       final title = property.title.toLowerCase();
       final location = property.location.toLowerCase();
       final search = query.trim().toLowerCase();

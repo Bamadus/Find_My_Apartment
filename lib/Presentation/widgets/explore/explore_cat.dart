@@ -1,8 +1,8 @@
 import 'dart:ui';
 
 import 'package:find_my_apartment/Data/pictures.dart';
-import 'package:find_my_apartment/Presentation/routes/main_app/book.dart';
-import 'package:find_my_apartment/Presentation/routes/main_app/property_detail.dart';
+import 'package:find_my_apartment/Presentation/routes/book.dart';
+import 'package:find_my_apartment/Presentation/routes/views/property_detail.dart';
 import 'package:find_my_apartment/Presentation/states/like_provider.dart';
 import 'package:find_my_apartment/Presentation/widgets/bottons/like_botton_model.dart';
 import 'package:find_my_apartment/Presentation/widgets/circle_notch.dart';
@@ -29,9 +29,9 @@ class Explore_imgState extends State<Explore_img> {
 Widget build(BuildContext context) {
   return ListView.builder(
     physics:const ClampingScrollPhysics(),
-    itemCount: demo_pic_list.length,
+    itemCount: demoPicList.length,
     itemBuilder: (context, index) {
-      final pic = demo_pic_list[index];
+      final pic = demoPicList[index];
 
       return Container(
         height: screenHeight(context) * 0.5,

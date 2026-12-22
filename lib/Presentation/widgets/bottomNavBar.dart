@@ -1,8 +1,8 @@
-import 'package:find_my_apartment/Presentation/routes/main_app/explore.dart';
-import 'package:find_my_apartment/Presentation/routes/main_app/favorite.dart';
-import 'package:find_my_apartment/Presentation/routes/main_app/home.dart';
-import 'package:find_my_apartment/Presentation/routes/main_app/message/messageInbox.dart';
-import 'package:find_my_apartment/Presentation/routes/main_app/message/messages.dart';
+import 'package:find_my_apartment/Presentation/routes/views/explore/explore.dart';
+import 'package:find_my_apartment/Presentation/routes/views/favorite/favorite.dart';
+import 'package:find_my_apartment/Presentation/routes/views/home/home.dart';
+import 'package:find_my_apartment/Presentation/routes/views/message/messageInbox.dart';
+import 'package:find_my_apartment/Presentation/routes/views/message/messages.dart';
 import 'package:flutter/material.dart';
 import 'package:unicons/unicons.dart';
 
